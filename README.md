@@ -76,3 +76,7 @@ On a clean release tag the image is `rendezvous:<version>`, otherwise
 `rendezvous:<commit>`. `make push` refuses uncommitted changes. `make image` runs
 the tests first and builds for `linux/amd64`; set `PLATFORM` for another one.
 Keep `version` in `package.json` the same as the tag.
+
+## License
+
+[MIT](LICENSE)
