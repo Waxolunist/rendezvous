@@ -30,8 +30,8 @@ code), `405`, `413` (body too large), `429` (rate limit) or `503` (at capacity).
 
 ## Example conversation
 
-Anna hosts, Ben joins. The SDPs are shortened; a
-real one is [about a kilobyte](#what-an-offer-and-an-answer-look-like).
+Anna hosts, Ben joins. Offer and answer are texts in the SDP format (Session
+Description Protocol). They are shortened here; a real one is [about a kilobyte](#what-an-offer-and-an-answer-look-like).
 
 **1. Anna's app** creates an offer, gathers its ICE candidates and publishes it:
 
@@ -126,8 +126,10 @@ replace the fingerprints on the way.
 
 ## What an offer and an answer look like
 
-Both are text in the SDP format, created by the WebRTC library. The application only
-passes them on. This is an offer for a data channel, with made-up values and without a
+Both are text in the SDP format, the Session Description Protocol
+([RFC 8866](https://www.rfc-editor.org/rfc/rfc8866)). Despite the name it only
+describes a connection, one `key=value` per line, and sends nothing itself. The WebRTC
+library creates the text and the application passes it on. This is an offer for a data channel, with made-up values and without a
 few lines that don't matter here:
 
 ```
