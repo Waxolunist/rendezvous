@@ -28,6 +28,70 @@ code), `405`, `413` (body too large), `429` (rate limit) or `503` (at capacity).
 - Sessions are only in memory: a restart drops the pairings in progress.
 - There are no CORS headers, so browsers can only call it from the same origin.
 
+## Example conversation
+
+Anna hosts, Ben joins. The SDPs are shortened; real ones are a few kilobytes.
+
+**1. Anna's app** creates an offer, gathers its ICE candidates and publishes it:
+
+```http
+POST /session
+{"offer": "v=0 (Anna's SDP)"}
+
+201 Created
+{"code": "K7WMPX", "expiresInMs": 600000}
+```
+
+It shows the code, and Anna reads it out to Ben: "K, 7, W, M, P, X".
+
+**2. Anna's app** asks for the answer every 1.5 seconds. Ben is still typing:
+
+```http
+GET /session/K7WMPX/answer
+
+204 No Content
+```
+
+**3. Ben's app** fetches the offer behind the code:
+
+```http
+GET /session/K7WMPX
+
+200 OK
+{"offer": "v=0 (Anna's SDP)"}
+```
+
+**4. Ben's app** creates an answer to it, gathers its own ICE candidates and leaves
+the answer:
+
+```http
+POST /session/K7WMPX/answer
+{"answer": "v=0 (Ben's SDP)"}
+
+204 No Content
+```
+
+**5. Anna's app** polls again and gets it:
+
+```http
+GET /session/K7WMPX/answer
+
+200 OK
+{"answer": "v=0 (Ben's SDP)"}
+```
+
+Both apps now have each other's SDP and connect directly, or through a TURN server
+if they can't. The session is gone, so the code no longer works:
+
+```http
+GET /session/K7WMPX
+
+404 Not Found
+{"error": "no such session"}
+```
+
+The same `404` tells Ben that he mistyped the code or that it expired.
+
 ## Configuration
 
 | Variable | Default | Meaning |
