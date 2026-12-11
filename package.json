@@ -1,0 +1,14 @@
+{
+  "name": "rendezvous",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pairs two WebRTC peers with a short code",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  }
+}
