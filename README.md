@@ -325,6 +325,9 @@ make lint test
 npm start
 ```
 
+GitHub Actions runs the same checks and the image build on every pull request,
+push to `main` and `v*` tag.
+
 ## Image and release
 
 ```bash
